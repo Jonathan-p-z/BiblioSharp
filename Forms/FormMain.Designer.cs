@@ -13,259 +13,186 @@ namespace BibliothequeApp.Forms
 
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
+            pnlTop      = new Panel();
+            lblNomApp   = new Label();
+            txtRecherche= new TextBox();
+            btnRechercher   = new Button();
+            btnReinitialiser= new Button();
 
-            //  Déclarations
-            this.pnlRecherche    = new Panel();
-            this.lblTitre        = new Label();
-            this.txtTitre        = new TextBox();
-            this.lblAuteur       = new Label();
-            this.txtAuteur       = new TextBox();
-            this.lblGenre        = new Label();
-            this.txtGenre        = new TextBox();
-            this.lblISBN         = new Label();
-            this.txtISBN         = new TextBox();
-            this.btnRechercher   = new Button();
-            this.btnReinitialiser = new Button();
+            pnlGenres   = new Panel();
+            flpGenres   = new FlowLayoutPanel();
 
-            this.pnlFiltre       = new Panel();
-            this.lblTri          = new Label();
-            this.cmbTri          = new ComboBox();
-            this.chkDisponibles  = new CheckBox();
+            flpLivres   = new FlowLayoutPanel();
 
-            this.dgvLivres       = new DataGridView();
-            this.pnlCouverture   = new Panel();
-            this.picCouverture   = new PictureBox();
-            this.lblTitreCouverture = new Label();
+            pnlActions  = new Panel();
+            btnAjouter  = new Button();
+            btnModifier = new Button();
+            btnSupprimer= new Button();
+            btnEmprunt  = new Button();
+            btnQuitter  = new Button();
+            lblStatut   = new Label();
 
-            this.pnlBoutons      = new Panel();
-            this.btnAjouter      = new Button();
-            this.btnModifier     = new Button();
-            this.btnSupprimer    = new Button();
-            this.btnEmprunt      = new Button();
-            this.btnQuitter      = new Button();
+            // ── Barre du haut ────────────────────────────────────────
+            pnlTop.Dock      = DockStyle.Top;
+            pnlTop.Height    = 65;
+            pnlTop.BackColor = Color.White;
+            pnlTop.Padding   = new Padding(15, 0, 15, 0);
 
-            this.lblStatut       = new Label();
+            // trait séparateur en bas de la barre
+            pnlTop.Paint += (s, e) =>
+            {
+                e.Graphics.DrawLine(
+                    new Pen(Color.FromArgb(230, 230, 230), 1),
+                    0, pnlTop.Height - 1, pnlTop.Width, pnlTop.Height - 1);
+            };
 
-            // Panel Recherche
-            this.pnlRecherche.SuspendLayout();
-            this.pnlRecherche.BackColor = Color.WhiteSmoke;
-            this.pnlRecherche.BorderStyle = BorderStyle.FixedSingle;
-            this.pnlRecherche.Dock = DockStyle.Top;
-            this.pnlRecherche.Height = 60;
-            this.pnlRecherche.Padding = new Padding(8, 8, 8, 4);
+            lblNomApp.Text      = "📚 BiblioSharp";
+            lblNomApp.Location  = new Point(15, 18);
+            lblNomApp.AutoSize  = true;
+            lblNomApp.Font      = new Font("Segoe UI", 14f, FontStyle.Bold);
+            lblNomApp.ForeColor = Color.FromArgb(44, 62, 80);
 
-            // Titre
-            this.lblTitre.Text = "Titre :";
-            this.lblTitre.Location = new Point(10, 20);
-            this.lblTitre.AutoSize = true;
+            txtRecherche.Location    = new Point(270, 20);
+            txtRecherche.Width       = 380;
+            txtRecherche.Height      = 28;
+            txtRecherche.Font        = new Font("Segoe UI", 10f);
+            txtRecherche.PlaceholderText = "Rechercher un titre, auteur, ISBN...";
+            txtRecherche.KeyDown    += TxtRecherche_KeyDown;
 
-            this.txtTitre.Location = new Point(50, 16);
-            this.txtTitre.Width = 160;
+            btnRechercher.Text      = "Rechercher";
+            btnRechercher.Location  = new Point(662, 19);
+            btnRechercher.Size      = new Size(105, 28);
+            btnRechercher.BackColor = Color.FromArgb(41, 128, 185);
+            btnRechercher.ForeColor = Color.White;
+            btnRechercher.FlatStyle = FlatStyle.Flat;
+            btnRechercher.FlatAppearance.BorderSize = 0;
+            btnRechercher.Font      = new Font("Segoe UI", 9f);
+            btnRechercher.Click    += btnRechercher_Click;
 
-            // Auteur
-            this.lblAuteur.Text = "Auteur :";
-            this.lblAuteur.Location = new Point(225, 20);
-            this.lblAuteur.AutoSize = true;
+            btnReinitialiser.Text      = "✕  Tout afficher";
+            btnReinitialiser.Location  = new Point(778, 19);
+            btnReinitialiser.Size      = new Size(120, 28);
+            btnReinitialiser.FlatStyle = FlatStyle.Flat;
+            btnReinitialiser.Font      = new Font("Segoe UI", 9f);
+            btnReinitialiser.ForeColor = Color.FromArgb(100, 100, 100);
+            btnReinitialiser.Click    += btnReinitialiser_Click;
 
-            this.txtAuteur.Location = new Point(275, 16);
-            this.txtAuteur.Width = 160;
-
-            // Genre
-            this.lblGenre.Text = "Genre :";
-            this.lblGenre.Location = new Point(445, 20);
-            this.lblGenre.AutoSize = true;
-
-            this.txtGenre.Location = new Point(493, 16);
-            this.txtGenre.Width = 120;
-
-            // ISBN
-            this.lblISBN.Text = "ISBN :";
-            this.lblISBN.Location = new Point(625, 20);
-            this.lblISBN.AutoSize = true;
-
-            this.txtISBN.Location = new Point(665, 16);
-            this.txtISBN.Width = 130;
-
-            // Boutons recherche
-            this.btnRechercher.Text = "Rechercher";
-            this.btnRechercher.Location = new Point(810, 14);
-            this.btnRechercher.Width = 100;
-            this.btnRechercher.BackColor = Color.SteelBlue;
-            this.btnRechercher.ForeColor = Color.White;
-            this.btnRechercher.FlatStyle = FlatStyle.Flat;
-            this.btnRechercher.Click += new EventHandler(this.btnRechercher_Click);
-
-            this.btnReinitialiser.Text = "Réinitialiser";
-            this.btnReinitialiser.Location = new Point(920, 14);
-            this.btnReinitialiser.Width = 100;
-            this.btnReinitialiser.FlatStyle = FlatStyle.Flat;
-            this.btnReinitialiser.Click += new EventHandler(this.btnReinitialiser_Click);
-
-            this.pnlRecherche.Controls.AddRange(new Control[] {
-                lblTitre, txtTitre, lblAuteur, txtAuteur,
-                lblGenre, txtGenre, lblISBN, txtISBN,
-                btnRechercher, btnReinitialiser
+            pnlTop.Controls.AddRange(new Control[] {
+                lblNomApp, txtRecherche, btnRechercher, btnReinitialiser
             });
 
-            // Panel Filtre/Tri
-            this.pnlFiltre.BackColor = Color.FromArgb(240, 240, 240);
-            this.pnlFiltre.BorderStyle = BorderStyle.FixedSingle;
-            this.pnlFiltre.Dock = DockStyle.Top;
-            this.pnlFiltre.Height = 38;
-            this.pnlFiltre.Padding = new Padding(8, 6, 8, 4);
+            // ── Barre de filtres par genre ────────────────────────────
+            pnlGenres.Dock      = DockStyle.Top;
+            pnlGenres.Height    = 48;
+            pnlGenres.BackColor = Color.FromArgb(245, 246, 250);
+            pnlGenres.Padding   = new Padding(12, 8, 12, 0);
 
-            this.lblTri.Text = "Trier par :";
-            this.lblTri.Location = new Point(10, 10);
-            this.lblTri.AutoSize = true;
+            flpGenres.Dock          = DockStyle.Fill;
+            flpGenres.FlowDirection = FlowDirection.LeftToRight;
+            flpGenres.WrapContents  = false;
+            flpGenres.AutoScroll    = false;
+            flpGenres.BackColor     = Color.Transparent;
 
-            this.cmbTri.Location = new Point(75, 7);
-            this.cmbTri.Width = 150;
-            this.cmbTri.DropDownStyle = ComboBoxStyle.DropDownList;
-            this.cmbTri.Items.AddRange(new object[] { "Titre", "Auteur", "Année", "Genre" });
-            this.cmbTri.SelectedIndex = 0;
-            this.cmbTri.SelectedIndexChanged += new EventHandler(this.cmbTri_SelectedIndexChanged);
+            pnlGenres.Controls.Add(flpGenres);
 
-            this.chkDisponibles.Text = "Disponibles uniquement";
-            this.chkDisponibles.Location = new Point(240, 9);
-            this.chkDisponibles.AutoSize = true;
-            this.chkDisponibles.CheckedChanged += new EventHandler(this.chkDisponibles_CheckedChanged);
+            // ── Zone principale : grille de cartes ────────────────────
+            flpLivres.Dock        = DockStyle.Fill;
+            flpLivres.AutoScroll  = true;
+            flpLivres.BackColor   = Color.FromArgb(245, 246, 250);
+            flpLivres.Padding     = new Padding(15, 15, 5, 15);
+            flpLivres.FlowDirection = FlowDirection.LeftToRight;
+            flpLivres.WrapContents  = true;
 
-            this.pnlFiltre.Controls.AddRange(new Control[] { lblTri, cmbTri, chkDisponibles });
+            // ── Barre d'actions en bas ────────────────────────────────
+            pnlActions.Dock      = DockStyle.Bottom;
+            pnlActions.Height    = 52;
+            pnlActions.BackColor = Color.White;
+            pnlActions.Padding   = new Padding(12, 0, 12, 0);
 
-            // DataGridView
-            this.dgvLivres.Dock = DockStyle.Fill;
-            this.dgvLivres.ReadOnly = true;
-            this.dgvLivres.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            this.dgvLivres.MultiSelect = false;
-            this.dgvLivres.AllowUserToAddRows = false;
-            this.dgvLivres.AllowUserToDeleteRows = false;
-            this.dgvLivres.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvLivres.BackgroundColor = Color.White;
-            this.dgvLivres.BorderStyle = BorderStyle.None;
-            this.dgvLivres.RowHeadersVisible = false;
-            this.dgvLivres.AlternatingRowsDefaultCellStyle.BackColor = Color.AliceBlue;
-            this.dgvLivres.ColumnHeadersDefaultCellStyle.BackColor = Color.SteelBlue;
-            this.dgvLivres.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            this.dgvLivres.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
-            this.dgvLivres.CellDoubleClick += new DataGridViewCellEventHandler(this.dgvLivres_CellDoubleClick);
-            this.dgvLivres.SelectionChanged += new EventHandler(this.dgvLivres_SelectionChanged);
+            pnlActions.Paint += (s, e) =>
+            {
+                e.Graphics.DrawLine(
+                    new Pen(Color.FromArgb(230, 230, 230), 1), 0, 0, pnlActions.Width, 0);
+            };
 
-            // Panel Couverture (droite) 
-            this.pnlCouverture.Dock = DockStyle.Right;
-            this.pnlCouverture.Width = 160;
-            this.pnlCouverture.BorderStyle = BorderStyle.FixedSingle;
-            this.pnlCouverture.BackColor = Color.WhiteSmoke;
-            this.pnlCouverture.Padding = new Padding(8);
+            int bx = 15, by = 12, bh = 30;
 
-            this.lblTitreCouverture.Text = "Couverture";
-            this.lblTitreCouverture.Dock = DockStyle.Top;
-            this.lblTitreCouverture.TextAlign = ContentAlignment.MiddleCenter;
-            this.lblTitreCouverture.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
-            this.lblTitreCouverture.Height = 24;
+            btnAjouter.Text      = "+ Ajouter";
+            btnAjouter.Location  = new Point(bx, by);
+            btnAjouter.Size      = new Size(100, bh);
+            btnAjouter.BackColor = Color.FromArgb(39, 174, 96);
+            btnAjouter.ForeColor = Color.White;
+            btnAjouter.FlatStyle = FlatStyle.Flat;
+            btnAjouter.FlatAppearance.BorderSize = 0;
+            btnAjouter.Click    += btnAjouter_Click;
 
-            this.picCouverture.Dock = DockStyle.Fill;
-            this.picCouverture.SizeMode = PictureBoxSizeMode.Zoom;
-            this.picCouverture.BackColor = Color.White;
-            this.picCouverture.BorderStyle = BorderStyle.FixedSingle;
+            btnModifier.Text      = "Modifier";
+            btnModifier.Location  = new Point(bx + 110, by);
+            btnModifier.Size      = new Size(95, bh);
+            btnModifier.BackColor = Color.FromArgb(41, 128, 185);
+            btnModifier.ForeColor = Color.White;
+            btnModifier.FlatStyle = FlatStyle.Flat;
+            btnModifier.FlatAppearance.BorderSize = 0;
+            btnModifier.Click    += btnModifier_Click;
 
-            this.pnlCouverture.Controls.Add(picCouverture);
-            this.pnlCouverture.Controls.Add(lblTitreCouverture);
+            btnSupprimer.Text      = "Supprimer";
+            btnSupprimer.Location  = new Point(bx + 215, by);
+            btnSupprimer.Size      = new Size(95, bh);
+            btnSupprimer.BackColor = Color.FromArgb(192, 57, 43);
+            btnSupprimer.ForeColor = Color.White;
+            btnSupprimer.FlatStyle = FlatStyle.Flat;
+            btnSupprimer.FlatAppearance.BorderSize = 0;
+            btnSupprimer.Click    += btnSupprimer_Click;
 
-            // Panel Boutons (bas)
-            this.pnlBoutons.BackColor = Color.WhiteSmoke;
-            this.pnlBoutons.BorderStyle = BorderStyle.FixedSingle;
-            this.pnlBoutons.Dock = DockStyle.Bottom;
-            this.pnlBoutons.Height = 50;
+            btnEmprunt.Text      = "Emprunt";
+            btnEmprunt.Location  = new Point(bx + 320, by);
+            btnEmprunt.Size      = new Size(95, bh);
+            btnEmprunt.BackColor = Color.FromArgb(211, 84, 0);
+            btnEmprunt.ForeColor = Color.White;
+            btnEmprunt.FlatStyle = FlatStyle.Flat;
+            btnEmprunt.FlatAppearance.BorderSize = 0;
+            btnEmprunt.Click    += btnEmprunt_Click;
 
-            this.btnAjouter.Text = "Ajouter";
-            this.btnAjouter.Location = new Point(10, 11);
-            this.btnAjouter.Width = 100;
-            this.btnAjouter.BackColor = Color.SeaGreen;
-            this.btnAjouter.ForeColor = Color.White;
-            this.btnAjouter.FlatStyle = FlatStyle.Flat;
-            this.btnAjouter.Click += new EventHandler(this.btnAjouter_Click);
+            btnQuitter.Text      = "Quitter";
+            btnQuitter.Location  = new Point(bx + 425, by);
+            btnQuitter.Size      = new Size(85, bh);
+            btnQuitter.FlatStyle = FlatStyle.Flat;
+            btnQuitter.ForeColor = Color.FromArgb(100, 100, 100);
+            btnQuitter.Click    += btnQuitter_Click;
 
-            this.btnModifier.Text = "Modifier";
-            this.btnModifier.Location = new Point(120, 11);
-            this.btnModifier.Width = 100;
-            this.btnModifier.BackColor = Color.SteelBlue;
-            this.btnModifier.ForeColor = Color.White;
-            this.btnModifier.FlatStyle = FlatStyle.Flat;
-            this.btnModifier.Click += new EventHandler(this.btnModifier_Click);
+            lblStatut.Dock      = DockStyle.Right;
+            lblStatut.Width     = 220;
+            lblStatut.TextAlign = ContentAlignment.MiddleRight;
+            lblStatut.ForeColor = Color.Gray;
+            lblStatut.Font      = new Font("Segoe UI", 8.5f);
+            lblStatut.Padding   = new Padding(0, 0, 10, 0);
 
-            this.btnSupprimer.Text = "Supprimer";
-            this.btnSupprimer.Location = new Point(230, 11);
-            this.btnSupprimer.Width = 100;
-            this.btnSupprimer.BackColor = Color.Crimson;
-            this.btnSupprimer.ForeColor = Color.White;
-            this.btnSupprimer.FlatStyle = FlatStyle.Flat;
-            this.btnSupprimer.Click += new EventHandler(this.btnSupprimer_Click);
-
-            this.btnEmprunt.Text = "Gérer l'emprunt";
-            this.btnEmprunt.Location = new Point(340, 11);
-            this.btnEmprunt.Width = 130;
-            this.btnEmprunt.BackColor = Color.DarkOrange;
-            this.btnEmprunt.ForeColor = Color.White;
-            this.btnEmprunt.FlatStyle = FlatStyle.Flat;
-            this.btnEmprunt.Click += new EventHandler(this.btnEmprunt_Click);
-
-            this.btnQuitter.Text = "Quitter";
-            this.btnQuitter.Location = new Point(480, 11);
-            this.btnQuitter.Width = 90;
-            this.btnQuitter.FlatStyle = FlatStyle.Flat;
-            this.btnQuitter.Click += new EventHandler(this.btnQuitter_Click);
-
-            this.pnlBoutons.Controls.AddRange(new Control[] {
-                btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnQuitter
+            pnlActions.Controls.AddRange(new Control[] {
+                btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnQuitter, lblStatut
             });
 
-            // Label statut 
-            this.lblStatut.Dock = DockStyle.Bottom;
-            this.lblStatut.Height = 22;
-            this.lblStatut.BackColor = Color.FromArgb(220, 220, 220);
-            this.lblStatut.TextAlign = ContentAlignment.MiddleLeft;
-            this.lblStatut.Padding = new Padding(5, 0, 0, 0);
-            this.lblStatut.Font = new Font("Segoe UI", 8.5f);
+            // ── Form ─────────────────────────────────────────────────
+            this.Text         = "BiblioSharp";
+            this.Size         = new Size(1150, 720);
+            this.MinimumSize  = new Size(900, 600);
+            this.StartPosition= FormStartPosition.CenterScreen;
+            this.BackColor    = Color.FromArgb(245, 246, 250);
+            this.Font         = new Font("Segoe UI", 9f);
 
-            // Panel central (grille + couverture) 
-            var pnlCentre = new Panel();
-            pnlCentre.Dock = DockStyle.Fill;
-            pnlCentre.Controls.Add(dgvLivres);
-            pnlCentre.Controls.Add(pnlCouverture);
+            // ordre d'ajout important pour le docking
+            this.Controls.Add(flpLivres);
+            this.Controls.Add(pnlActions);
+            this.Controls.Add(pnlGenres);
+            this.Controls.Add(pnlTop);
 
-            //Formulaire principal
-            this.Text = "BiblioSharp — Gestion de bibliothèque";
-            this.Size = new Size(1100, 680);
-            this.MinimumSize = new Size(900, 550);
-            this.StartPosition = FormStartPosition.CenterScreen;
-            this.Font = new Font("Segoe UI", 9f);
-
-            this.Controls.Add(pnlCentre);
-            this.Controls.Add(pnlBoutons);
-            this.Controls.Add(lblStatut);
-            this.Controls.Add(pnlFiltre);
-            this.Controls.Add(pnlRecherche);
-
-            this.pnlRecherche.ResumeLayout(false);
-            this.Load += new EventHandler(this.FormMain_Load);
+            this.Load += FormMain_Load;
         }
 
-        // Champs
-        private Panel pnlRecherche;
-        private Panel pnlFiltre;
-        private Panel pnlBoutons;
-        private Panel pnlCouverture;
-        private Label lblTitre, lblAuteur, lblGenre, lblISBN;
-        private TextBox txtTitre, txtAuteur, txtGenre, txtISBN;
+        private Panel pnlTop, pnlGenres, pnlActions;
+        private Label lblNomApp, lblStatut;
+        private TextBox txtRecherche;
         private Button btnRechercher, btnReinitialiser;
-        private Label lblTri;
-        private ComboBox cmbTri;
-        private CheckBox chkDisponibles;
-        private DataGridView dgvLivres;
-        private PictureBox picCouverture;
-        private Label lblTitreCouverture;
+        private FlowLayoutPanel flpGenres, flpLivres;
         private Button btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnQuitter;
-        private Label lblStatut;
     }
 }
