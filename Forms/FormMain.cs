@@ -289,6 +289,13 @@ namespace BibliothequeApp.Forms
                 ChargerLivres();
         }
 
+        private void btnImporter_Click(object sender, EventArgs e)
+        {
+            using var f = new FormImportMasse(_livreService, _api);
+            if (f.ShowDialog() == DialogResult.OK)
+                ChargerLivres(); // recharge la grille si des livres ont été ajoutés
+        }
+
         private void btnQuitter_Click(object sender, EventArgs e) => Application.Exit();
     }
 }

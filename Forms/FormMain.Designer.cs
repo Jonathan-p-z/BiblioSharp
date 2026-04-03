@@ -28,6 +28,7 @@ namespace BibliothequeApp.Forms
             btnAjouter  = new Button();
             btnModifier = new Button();
             btnSupprimer= new Button();
+            btnImporter = new Button();
             btnEmprunt  = new Button();
             btnQuitter  = new Button();
             lblStatut   = new Label();
@@ -153,8 +154,17 @@ namespace BibliothequeApp.Forms
             btnEmprunt.FlatAppearance.BorderSize = 0;
             btnEmprunt.Click    += btnEmprunt_Click;
 
+            btnImporter.Text      = "⬇ Importer ISBN";
+            btnImporter.Location  = new Point(bx + 425, by);
+            btnImporter.Size      = new Size(130, bh);
+            btnImporter.BackColor = Color.FromArgb(142, 68, 173);
+            btnImporter.ForeColor = Color.White;
+            btnImporter.FlatStyle = FlatStyle.Flat;
+            btnImporter.FlatAppearance.BorderSize = 0;
+            btnImporter.Click    += btnImporter_Click;
+
             btnQuitter.Text      = "Quitter";
-            btnQuitter.Location  = new Point(bx + 425, by);
+            btnQuitter.Location  = new Point(bx + 565, by);
             btnQuitter.Size      = new Size(85, bh);
             btnQuitter.FlatStyle = FlatStyle.Flat;
             btnQuitter.ForeColor = Color.FromArgb(100, 100, 100);
@@ -168,7 +178,7 @@ namespace BibliothequeApp.Forms
             lblStatut.Padding   = new Padding(0, 0, 10, 0);
 
             pnlActions.Controls.AddRange(new Control[] {
-                btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnQuitter, lblStatut
+                btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnImporter, btnQuitter, lblStatut
             });
 
             // ── Form ─────────────────────────────────────────────────
@@ -193,6 +203,6 @@ namespace BibliothequeApp.Forms
         private TextBox txtRecherche;
         private Button btnRechercher, btnReinitialiser;
         private FlowLayoutPanel flpGenres, flpLivres;
-        private Button btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnQuitter;
+        private Button btnAjouter, btnModifier, btnSupprimer, btnEmprunt, btnImporter, btnQuitter;
     }
 }

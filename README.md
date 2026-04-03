@@ -1,59 +1,115 @@
 # BiblioSharp — Application de gestion de bibliothèque
 
-Application de bureau Windows Forms (.NET 6) connectée à MySQL pour gérer un fond documentaire : livres, recherche multicritère, emprunts.
+Application de bureau Windows Forms (.NET 10) connectée à MySQL.  
+Interface moderne avec couvertures et résumés récupérés automatiquement depuis Open Library.
 
 ---
 
 ## Prérequis
 
-| Outil | Version minimale |
+| Outil | Version |
 |---|---|
 | Visual Studio | 2022 |
-| .NET SDK | 6.0 |
-| MySQL Server | 8.0 |
+| .NET SDK | 6.0 ou supérieur |
+| XAMPP (ou MySQL Server) | MySQL 8.0 |
 
 ---
 
-## Installation et configuration
+## Lancer le projet — étape par étape
 
 ### 1. Cloner le dépôt
 
 ```bash
-git clone <url-du-dépôt>
+git clone <url-du-repo>
 cd BiblioSharp
 ```
 
-### 2. Initialiser la base de données
+Ou télécharge le ZIP depuis GitHub et extrais-le.
 
-Connectez-vous à MySQL et exécutez le script fourni :
+---
 
-```bash
-mysql -u root -p < database.sql
-```
+### 2. Démarrer MySQL avec XAMPP
 
-Cela crée la base `bibliotheque`, les tables `livres` et `emprunts`, et insère quelques données de test.
+1. Ouvre **XAMPP Control Panel**
+2. Clique **Start** à côté de **MySQL**
+3. Clique **Start** à côté de **Apache** (pour phpMyAdmin)
+4. Ouvre ton navigateur → `http://localhost/phpmyadmin`
 
-### 3. Configurer la chaîne de connexion
+---
 
-Ouvrez `BibliothequeApp/App.config` et renseignez vos identifiants MySQL :
+### 3. Créer la base de données
+
+Dans phpMyAdmin :
+
+1. Clique sur l'onglet **SQL** (page d'accueil, pas dans une base)
+2. Colle le contenu du fichier `database.sql`
+3. Clique **Exécuter**
+
+La base `bibliotheque` avec les tables `livres` et `emprunts` est créée.
+
+---
+
+### 4. Configurer la connexion
+
+Copie `App.config.example` et renomme-le en `App.config`.  
+Ouvre-le et renseigne ton mot de passe MySQL (vide par défaut avec XAMPP) :
 
 ```xml
-<connectionStrings>
-  <add name="BibliothequeDB"
-       connectionString="Server=localhost;Port=3306;Database=bibliotheque;Uid=root;Pwd=VotreMotDePasse;"
-       providerName="MySql.Data.MySqlClient" />
-</connectionStrings>
+<add name="BibliothequeDB"
+     connectionString="Server=localhost;Port=3306;Database=bibliotheque;Uid=root;Pwd=;"
+     providerName="MySql.Data.MySqlClient" />
 ```
 
-### 4. Restaurer les paquets NuGet et compiler
+> `App.config` est dans le `.gitignore` — il ne sera jamais commité.
 
-```bash
-cd BibliothequeApp
-dotnet restore
-dotnet build
+---
+
+### 5. Ouvrir et lancer dans Visual Studio
+
+1. Double-clique sur `BiblioSharp.sln`
+2. Visual Studio s'ouvre et restaure les paquets NuGet automatiquement (1-2 min la première fois)
+3. Appuie sur **F5** (ou le bouton ▶ vert)
+
+---
+
+## Ajouter des livres facilement
+
+### Méthode recommandée — Import par ISBN
+
+1. Lance l'application
+2. Clique sur **⬇ Importer ISBN** en bas
+3. Colle une liste d'ISBN (un par ligne) dans la fenêtre qui s'ouvre
+4. Clique **Importer** — l'app va chercher chaque livre sur Open Library et l'insère en base tout seul
+
+Exemple d'ISBN à coller :
+```
+9782070408504
+9782070368228
+9782266320481
+9782070541270
+9780132350884
 ```
 
-Ou ouvrez `BibliothequeApp.csproj` dans Visual Studio et appuyez sur **F5**.
+### Trouver des ISBN
+
+- **Open Library** : `https://openlibrary.org` → cherche un livre → l'ISBN est dans l'URL ou sur la fiche
+- **Amazon** : cherche un livre → l'ISBN-13 est dans les détails du produit
+
+---
+
+## Utilisation
+
+| Action | Comment |
+|---|---|
+| Voir tous les livres | La grille se charge au démarrage |
+| Filtrer par genre | Clique sur un bouton de genre en haut |
+| Rechercher | Tape dans la barre de recherche → Entrée |
+| Voir le résumé | Double-clique sur une couverture |
+| Ajouter un livre | Bouton **+ Ajouter** |
+| Modifier | Sélectionne une carte (1 clic) → **Modifier** |
+| Supprimer | Sélectionne une carte → **Supprimer** |
+| Gérer un emprunt | Sélectionne une carte → **Emprunt** |
+| Import en masse | Bouton **⬇ Importer ISBN** |
 
 ---
 
@@ -61,69 +117,38 @@ Ou ouvrez `BibliothequeApp.csproj` dans Visual Studio et appuyez sur **F5**.
 
 ```
 BiblioSharp/
-├── database.sql                    ← Script SQL d'initialisation
-├── BibliothequeApp/
-│   ├── BibliothequeApp.csproj
-│   ├── App.config                  ← Chaîne de connexion (à adapter)
-│   ├── Program.cs                  ← Point d'entrée
-│   ├── Forms/
-│   │   ├── FormMain.cs             ← Fenêtre principale
-│   │   ├── FormMain.Designer.cs
-│   │   ├── FormAjouterLivre.cs     ← Ajout / modification d'un livre
-│   │   ├── FormAjouterLivre.Designer.cs
-│   │   ├── FormEmprunt.cs          ← Gestion des emprunts
-│   │   └── FormEmprunt.Designer.cs
-│   ├── Models/
-│   │   ├── Livre.cs
-│   │   └── Emprunt.cs
-│   ├── Services/
-│   │   ├── DatabaseService.cs      ← Connexion MySQL
-│   │   ├── LivreService.cs         ← CRUD livres
-│   │   └── EmpruntService.cs       ← CRUD emprunts
-│   └── Helpers/
-│       └── ValidationHelper.cs     ← Validation des formulaires
+├── database.sql              ← Script SQL à exécuter dans phpMyAdmin
+├── App.config.example        ← Modèle de config (copier → App.config)
+├── BiblioSharp.sln           ← Ouvrir avec Visual Studio
+├── BibliothequeApp.csproj
+├── Program.cs
+├── Forms/
+│   ├── FormMain              ← Fenêtre principale
+│   ├── FormAjouterLivre      ← Ajout / modification
+│   ├── FormEmprunt           ← Gestion des emprunts
+│   ├── FormDetailLivre       ← Détail + résumé Open Library
+│   ├── FormImportMasse       ← Import par liste d'ISBN
+│   └── BookCard              ← Carte visuelle d'un livre
+├── Models/
+│   ├── Livre.cs
+│   └── Emprunt.cs
+├── Services/
+│   ├── DatabaseService.cs    ← Connexion MySQL
+│   ├── LivreService.cs       ← CRUD livres
+│   ├── EmpruntService.cs     ← CRUD emprunts
+│   └── OpenLibraryService.cs ← API Open Library (couvertures, résumés, infos)
+└── Helpers/
+    └── ValidationHelper.cs
 ```
-
----
-
-## Fonctionnalités
-
-### Gestion des livres
-- Affichage de la liste complète dans une grille triable
-- Recherche multicritère : titre, auteur, genre, ISBN
-- Filtrage « disponibles uniquement »
-- Tri par titre / auteur / année / genre
-- Ajout, modification (double-clic ou bouton), suppression avec confirmation
-- Affichage de la couverture du livre sélectionné
-
-### Formulaire livre
-- Validation complète avant enregistrement
-  - Champs obligatoires : titre, auteur, ISBN
-  - Format ISBN : 10 ou 13 chiffres
-  - Unicité de l'ISBN en base
-  - Année : entier entre 1000 et 2025
-- Chargement d'une image de couverture (JPG, PNG, BMP)
-
-### Gestion des emprunts
-- Si le livre est **disponible** : saisie du nom de l'emprunteur et de la date de retour prévue
-- Si le livre est **emprunté** : affichage de l'emprunteur, alerte si en retard, bouton de retour
-- Toutes les opérations sont transactionnelles (cohérence livre ↔ emprunt garantie)
-
----
-
-## Sécurité
-
-- Toutes les requêtes SQL utilisent des **paramètres nommés** (aucune concaténation de chaîne).
-- Les noms de colonnes pour le tri sont contrôlés par une **whitelist**.
-- Les credentials de base de données ne sont **jamais hardcodés** dans le code source.
 
 ---
 
 ## Dépannage
 
-| Symptôme | Cause probable | Solution |
-|---|---|---|
-| "La chaîne de connexion est introuvable" | `App.config` absent ou mal nommé | Vérifier que le fichier est bien copié dans le répertoire de sortie |
-| "Access denied for user" | Mauvais identifiant MySQL | Corriger `Uid`/`Pwd` dans `App.config` |
-| "Unknown database 'bibliotheque'" | Script SQL non exécuté | Relancer `database.sql` |
-| L'application ne démarre pas | Windows Forms nécessite Windows | Compiler et exécuter sur Windows |
+| Problème | Solution |
+|---|---|
+| "Impossible de se connecter à la base" | Vérifier que MySQL est démarré dans XAMPP |
+| "La chaîne de connexion est introuvable" | Vérifier que `App.config` existe (pas seulement `.example`) |
+| Pas de couvertures | Vérifier la connexion internet — elles sont chargées depuis Open Library |
+| "Unknown database 'bibliotheque'" | Relancer `database.sql` dans phpMyAdmin |
+| Le `.sln` n'ouvre pas Visual Studio | Clic droit → Ouvrir avec → Visual Studio 2022 |

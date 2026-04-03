@@ -1,4 +1,5 @@
 using System.Text.Json;
+using BibliothequeApp.Models;
 
 namespace BibliothequeApp.Services
 {
@@ -42,6 +43,57 @@ namespace BibliothequeApp.Services
             catch
             {
                 _cache[isbn] = null;
+                return null;
+            }
+        }
+
+        // récupère les infos d'un livre depuis son ISBN (titre, auteur, année, genre)
+        // retourne null si l'ISBN n'est pas trouvé sur Open Library
+        public async Task<Livre?> GetInfosLivre(string isbn)
+        {
+            try
+            {
+                string url = $"https://openlibrary.org/api/books?bibkeys=ISBN:{isbn}&format=json&jscmd=data";
+                var json = await _http.GetStringAsync(url);
+
+                if (string.IsNullOrWhiteSpace(json) || json.Trim() == "{}")
+                    return null;
+
+                using var doc = JsonDocument.Parse(json);
+                var root = doc.RootElement;
+
+                if (!root.TryGetProperty($"ISBN:{isbn}", out var data))
+                    return null;
+
+                var livre = new Livre { ISBN = isbn, Disponible = true };
+
+                // titre
+                if (data.TryGetProperty("title", out var titre))
+                    livre.Titre = titre.GetString() ?? "";
+
+                // auteur (on prend le premier)
+                if (data.TryGetProperty("authors", out var auteurs) && auteurs.GetArrayLength() > 0)
+                    if (auteurs[0].TryGetProperty("name", out var nom))
+                        livre.Auteur = nom.GetString() ?? "";
+
+                // année de publication (format variable : "2018", "March 2018", etc.)
+                if (data.TryGetProperty("publish_date", out var date))
+                {
+                    var dateStr = date.GetString() ?? "";
+                    var match = System.Text.RegularExpressions.Regex.Match(dateStr, @"\d{4}");
+                    if (match.Success)
+                        livre.AnneePublication = int.Parse(match.Value);
+                }
+
+                // genre : on prend le premier sujet s'il y en a
+                if (data.TryGetProperty("subjects", out var sujets) && sujets.GetArrayLength() > 0)
+                    if (sujets[0].TryGetProperty("name", out var sujet))
+                        livre.Genre = sujet.GetString() ?? "";
+
+                return livre;
+            }
+            catch
+            {
                 return null;
             }
         }
