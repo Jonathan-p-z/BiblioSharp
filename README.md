@@ -1,4 +1,4 @@
-# BiblioSharp — Application de gestion de bibliothèque
+# BiblioSharp | Application de gestion de bibliothèque
 
 Application de bureau Windows Forms (.NET 10) connectée à MySQL.  
 Interface moderne avec couvertures et résumés récupérés automatiquement depuis Open Library.
@@ -15,12 +15,12 @@ Interface moderne avec couvertures et résumés récupérés automatiquement dep
 
 ---
 
-## Lancer le projet — étape par étape
+## Lancer le projet | étape par étape
 
 ### 1. Cloner le dépôt
 
 ```bash
-git clone <url-du-repo>
+git clone https://github.com/Jonathan-p-z/BiblioSharp.git
 cd BiblioSharp
 ```
 
@@ -74,7 +74,7 @@ Ouvre-le et renseigne ton mot de passe MySQL (vide par défaut avec XAMPP) :
 
 ## Ajouter des livres facilement
 
-### Méthode recommandée — Import par ISBN
+### Méthode recommandée | Import par ISBN
 
 1. Lance l'application
 2. Clique sur **⬇ Importer ISBN** en bas
