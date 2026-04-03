@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <connectionStrings>
+    <add name="BibliothequeDB"
+         connectionString="Server=localhost;Port=3306;Database=bibliotheque;Uid=root;Pwd=<PASSWORD>;"
+         providerName="MySql.Data.MySqlClient" />
+  </connectionStrings>
+</configuration>

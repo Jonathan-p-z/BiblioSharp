@@ -1,0 +1,33 @@
+# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Fichiers de config locaux (contient les credentials MySQL !)
+App.config
+
+# Logs et diagnostics
+*.log
+*.trx
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+
+# Rider / JetBrains
+.idea/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
