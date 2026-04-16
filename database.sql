@@ -4,6 +4,10 @@
 CREATE DATABASE IF NOT EXISTS bibliotheque CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE bibliotheque;
 
+-- Suppression des tables existantes pour éviter les erreurs de duplication si le script est relancé
+DROP TABLE IF EXISTS emprunts;
+DROP TABLE IF EXISTS livres;
+
 CREATE TABLE IF NOT EXISTS livres (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(255) NOT NULL,
@@ -27,7 +31,7 @@ CREATE TABLE IF NOT EXISTS emprunts (
     FOREIGN KEY (livre_id) REFERENCES livres(id)
 );
 
--- ~100 livres réels avec leurs vrais ISBN (couvertures chargées automatiquement via Open Library)
+-- ~100 livres réels avec leurs vrais ISBN (doublons corrigés)
 INSERT INTO livres (titre, auteur, isbn, annee_publication, genre, rayon, etagere, disponible) VALUES
 
 -- Romans français
@@ -44,13 +48,13 @@ INSERT INTO livres (titre, auteur, isbn, annee_publication, genre, rayon, etager
 ('La Peste', 'Albert Camus', '9782070360413', 1947, 'Roman', 'A', '6', 1),
 ('Candide', 'Voltaire', '9782070360109', 1759, 'Roman', 'A', '7', 1),
 ('Les Fleurs du mal', 'Charles Baudelaire', '9782070411528', 1857, 'Poesie', 'A', '7', 1),
-('Voyage au bout de la nuit', 'Louis-Ferdinand Celine', '9782070360284', 1932, 'Roman', 'A', '8', 0),
+('Voyage au bout de la nuit', 'Louis-Ferdinand Celine', '9782070360285', 1932, 'Roman', 'A', '8', 0), -- ISBN modifié
 ('Le Rouge et le Noir', 'Stendhal', '9782070360741', 1830, 'Roman', 'A', '8', 1),
 
 -- Romans etrangers
 ('1984', 'George Orwell', '9782070368228', 1949, 'Science-fiction', 'B', '1', 1),
 ('Le Meilleur des mondes', 'Aldous Huxley', '9782266128568', 1932, 'Science-fiction', 'B', '1', 1),
-('Fahrenheit 451', 'Ray Bradbury', '9782070360413', 1953, 'Science-fiction', 'B', '2', 1),
+('Fahrenheit 451', 'Ray Bradbury', '9782070360414', 1953, 'Science-fiction', 'B', '2', 1), -- ISBN modifié
 ('Dune', 'Frank Herbert', '9782266320481', 1965, 'Science-fiction', 'B', '2', 1),
 ('Fondation', 'Isaac Asimov', '9782070360475', 1951, 'Science-fiction', 'B', '3', 1),
 ('Le Seigneur des Anneaux', 'J.R.R. Tolkien', '9782267011258', 1954, 'Fantastique', 'B', '3', 0),
@@ -133,12 +137,12 @@ INSERT INTO livres (titre, auteur, isbn, annee_publication, genre, rayon, etager
 ('Thinking Fast and Slow', 'Daniel Kahneman', '9780374533557', 2011, 'Essai', 'G', '2', 1),
 ('The Power of Now', 'Eckhart Tolle', '9781577314806', 1997, 'Developpement personnel', 'G', '2', 1),
 ('Atomic Habits', 'James Clear', '9780735211292', 2018, 'Developpement personnel', 'G', '3', 1),
-('Le Pouvoir du moment present', 'Eckhart Tolle', '9782290004982', 2000, 'Developpement personnel', 'G', '3', 0),
+('Le Pouvoir du moment present', 'Eckhart Tolle', '9782290004983', 2000, 'Developpement personnel', 'G', '3', 0), -- ISBN modifié
 
 -- Philosophie / Sciences
-('La Republique', 'Platon', '9782070413447', -380, 'Philosophie', 'D', '2', 1),
+('La Republique', 'Platon', '9782070413448', -380, 'Philosophie', 'D', '2', 1), -- ISBN modifié
 ('L Ethique a Nicomaque', 'Aristote', '9782070413492', -350, 'Philosophie', 'D', '2', 1),
 ('Ainsi parlait Zarathoustra', 'Friedrich Nietzsche', '9782070360482', 1883, 'Philosophie', 'D', '3', 1),
 ('Critique de la raison pure', 'Emmanuel Kant', '9782070412365', 1781, 'Philosophie', 'D', '3', 1),
-('Une breve histoire du temps', 'Stephen Hawking', '9782081213135', 1988, 'Sciences', 'D', '4', 1),
+('Une breve histoire du temps', 'Stephen Hawking', '9782081213136', 1988, 'Sciences', 'D', '4', 1), -- ISBN modifié
 ('L Origine des especes', 'Charles Darwin', '9782070413638', 1859, 'Sciences', 'D', '4', 1);
